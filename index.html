@@ -51,6 +51,7 @@ h2{font-size:clamp(2.2rem,4.6vw,4rem);line-height:1.06;letter-spacing:-.015em;co
 /* menu */
 .nav{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 20px;border-radius:99px;background:rgba(240,232,224,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 24px -18px rgba(43,20,32,.5)}
 .mark{display:block;overflow:visible;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.mark .m3{stroke:url(#rbg)}
 .mark .md{fill:var(--coral);stroke:none;transform-box:fill-box;transform-origin:center}
 .js .mark path{stroke-dasharray:1;stroke-dashoffset:1}
 .js .mark .md{transform:scale(0)}
@@ -98,15 +99,21 @@ h1 .l3{animation-delay:.28s}
 .rb{display:block;fill:none;stroke-width:18;stroke-linecap:round;overflow:visible}
 .js .rb path{stroke-dasharray:1;stroke-dashoffset:1}
 .rb.go path{animation:draw 1.6s cubic-bezier(.3,.6,.2,1) forwards;animation-delay:calc(var(--k)*.2s)}
-.m__grid{position:relative}
-.rb--m{position:absolute;right:0;top:0;width:34%;height:auto;transform:translateX(calc(var(--mp,0)*-2.5vw))}
-.rb--f{width:96px;height:auto;margin:0 auto 20px}
+.m__grid{position:relative;z-index:1}
+.wv{position:absolute;left:0;right:0;height:calc(clamp(64px,9.5vw,150px) + 3px);overflow:hidden;pointer-events:none}
+.wv--t{top:-1px}.wv--b{bottom:-1px}
+.wv svg{display:block;width:100%;max-width:none;height:100%}
+.wv path{animation:wslide var(--d,24s) linear infinite}
+.wv g.bob{animation:wbob var(--b,8s) ease-in-out infinite alternate}
+.wv path.rv{animation-direction:reverse}
+@keyframes wslide{to{transform:translateX(-1000px)}}
+@keyframes wbob{to{transform:translateY(var(--by,6px))}}
+@media (prefers-reduced-motion:reduce){.wv path,.wv g.bob{animation:none}}
 .prog{position:fixed;left:0;top:0;right:0;height:4px;z-index:130;pointer-events:none;transform-origin:0 50%;transform:scaleX(var(--sp,0));background:linear-gradient(90deg,var(--coral) 0 20%,var(--apricot) 20% 40%,var(--sage) 40% 60%,var(--azure) 60% 80%,var(--orchid) 80% 100%)}
 .qdots i:nth-child(1).on{background:var(--coral)}
 .qdots i:nth-child(2).on{background:var(--apricot)}
 .qdots i:nth-child(3).on{background:var(--azure)}
-@media (max-width:900px){.rb--m{position:static;width:64%;margin:34px auto 0;transform:none}}
-@media (prefers-reduced-motion:reduce){.js .rb path{stroke-dasharray:none;stroke-dashoffset:0}.rb--m{transform:none}.prog{display:none}}
+@media (prefers-reduced-motion:reduce){.js .rb path{stroke-dasharray:none;stroke-dashoffset:0}.prog{display:none}}
 
 /* movimento */
 .sw{font-style:normal;cursor:pointer;display:inline-block;-webkit-tap-highlight-color:transparent}
@@ -140,7 +147,7 @@ h1 .l3{animation-delay:.28s}
 }
 
 /* tre parole */
-.manifesto{position:relative;z-index:1;background:var(--plum);color:var(--cream);padding:clamp(150px,16vw,230px) 0 clamp(80px,10vw,140px)}
+.manifesto{position:relative;z-index:1;background:var(--plum);color:var(--cream);padding:clamp(150px,16vw,230px) 0 clamp(130px,15vw,220px)}
 .m__grid{display:block}
 .m__words{font-size:clamp(3rem,10.4vw,10rem);line-height:.98;letter-spacing:-.03em}
 .m__words span{display:block}
@@ -279,6 +286,7 @@ footer .fr{margin:4px 0 22px;font-size:.95rem;letter-spacing:.04em}
 <body>
 <div class="grain"></div>
 <div class="prog" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rbg" gradientUnits="userSpaceOnUse" x1="98" y1="0" x2="134" y2="0"><stop offset="0" stop-color="#e87870"/><stop offset=".2" stop-color="#e87870"/><stop offset=".2" stop-color="#f4bc73"/><stop offset=".4" stop-color="#f4bc73"/><stop offset=".4" stop-color="#9bb096"/><stop offset=".6" stop-color="#9bb096"/><stop offset=".6" stop-color="#a9cbea"/><stop offset=".8" stop-color="#a9cbea"/><stop offset=".8" stop-color="#cf6fa3"/><stop offset="1" stop-color="#cf6fa3"/></linearGradient></defs></svg>
 <div class="note">Mockup, i testi evidenziati sono da confermare</div>
 
 <nav class="nav" aria-label="Principale">
@@ -315,10 +323,11 @@ footer .fr{margin:4px 0 22px;font-size:.95rem;letter-spacing:.04em}
 </header>
 
 <section class="manifesto" aria-label="Libertà, fantasia, comprensione">
-  <div class="wrap m__grid">
+  <div class="wv wv--t"><svg viewBox="0 0 2000 140" preserveAspectRatio="none" aria-hidden="true"><rect width="2000" height="140" style="fill:var(--apricot)"/><g style="transform:translateX(calc(var(--mp,0)*-28px))"><g class="bob" style="--b:6.0s;--by:-4px"><path class="" style="fill:var(--coral);--d:19s" d="M-1000 16Q-750 -6 -500 16T0 16T500 16T1000 16T1500 16T2000 16T2500 16T3000 16T3500 16T4000 16V140H-1000Z"/></g></g><g style="transform:translateX(calc(var(--mp,0)*56px))"><g class="bob" style="--b:7.3s;--by:5px"><path class="rv" style="fill:var(--apricot);--d:27s" d="M-1173 34Q-1048 18 -923 34T-673 34T-423 34T-173 34T77 34T327 34T577 34T827 34T1077 34T1327 34T1577 34T1827 34T2077 34T2327 34T2577 34T2827 34T3077 34T3327 34V140H-1173Z"/></g></g><g style="transform:translateX(calc(var(--mp,0)*-84px))"><g class="bob" style="--b:8.6s;--by:-6px"><path class="" style="fill:var(--sage);--d:23s" d="M-1346 52Q-1096 26 -846 52T-346 52T154 52T654 52T1154 52T1654 52T2154 52T2654 52T3154 52T3654 52V140H-1346Z"/></g></g><g style="transform:translateX(calc(var(--mp,0)*112px))"><g class="bob" style="--b:9.9s;--by:7px"><path class="rv" style="fill:var(--azure);--d:34s" d="M-1019 70Q-769 52 -519 70T-19 70T481 70T981 70T1481 70T1981 70T2481 70T2981 70T3481 70T3981 70V140H-1019Z"/></g></g><g style="transform:translateX(calc(var(--mp,0)*-140px))"><g class="bob" style="--b:11.2s;--by:-8px"><path class="" style="fill:var(--orchid);--d:21s" d="M-1192 88Q-1067 64 -942 88T-692 88T-442 88T-192 88T58 88T308 88T558 88T808 88T1058 88T1308 88T1558 88T1808 88T2058 88T2308 88T2558 88T2808 88T3058 88T3308 88V140H-1192Z"/></g></g><g style="transform:translateX(calc(var(--mp,0)*168px))"><g class="bob" style="--b:12.5s;--by:9px"><path class="rv" style="fill:var(--plum);--d:30s" d="M-1365 106Q-1115 86 -865 106T-365 106T135 106T635 106T1135 106T1635 106T2135 106T2635 106T3135 106T3635 106V140H-1365Z"/></g></g></svg></div>
+  <div class="wv wv--b"><svg viewBox="0 0 2000 140" preserveAspectRatio="none" aria-hidden="true"><rect width="2000" height="140" style="fill:var(--plum)"/><g style="transform:translateX(calc(var(--mp,0)*-28px))"><g class="bob" style="--b:9.9s;--by:-7px"><path class="" style="fill:var(--orchid);--d:34s" d="M-1273 16Q-1023 -2 -773 16T-273 16T227 16T727 16T1227 16T1727 16T2227 16T2727 16T3227 16T3727 16V140H-1273Z"/></g></g><g style="transform:translateX(calc(var(--mp,0)*56px))"><g class="bob" style="--b:11.2s;--by:8px"><path class="rv" style="fill:var(--azure);--d:21s" d="M-1196 34Q-1071 10 -946 34T-696 34T-446 34T-196 34T54 34T304 34T554 34T804 34T1054 34T1304 34T1554 34T1804 34T2054 34T2304 34T2554 34T2804 34T3054 34T3304 34V140H-1196Z"/></g></g><g style="transform:translateX(calc(var(--mp,0)*-84px))"><g class="bob" style="--b:12.5s;--by:-9px"><path class="" style="fill:var(--sage);--d:30s" d="M-1119 52Q-869 32 -619 52T-119 52T381 52T881 52T1381 52T1881 52T2381 52T2881 52T3381 52T3881 52V140H-1119Z"/></g></g><g style="transform:translateX(calc(var(--mp,0)*112px))"><g class="bob" style="--b:6.0s;--by:4px"><path class="rv" style="fill:var(--apricot);--d:19s" d="M-1292 70Q-1042 48 -792 70T-292 70T208 70T708 70T1208 70T1708 70T2208 70T2708 70T3208 70T3708 70V140H-1292Z"/></g></g><g style="transform:translateX(calc(var(--mp,0)*-140px))"><g class="bob" style="--b:7.3s;--by:-5px"><path class="" style="fill:var(--coral);--d:27s" d="M-1215 88Q-1090 72 -965 88T-715 88T-465 88T-215 88T35 88T285 88T535 88T785 88T1035 88T1285 88T1535 88T1785 88T2035 88T2285 88T2535 88T2785 88T3035 88T3285 88V140H-1215Z"/></g></g><g style="transform:translateX(calc(var(--mp,0)*168px))"><g class="bob" style="--b:8.6s;--by:6px"><path class="rv" style="fill:var(--cream);--d:23s" d="M-1138 106Q-888 80 -638 106T-138 106T362 106T862 106T1362 106T1862 106T2362 106T2862 106T3362 106T3862 106V140H-1138Z"/></g></g></svg></div>
+      <div class="wrap m__grid">
     <p class="m__words"><span class="w1">Libertà.</span><span class="w2">Fantasia.</span><span class="w3">Comprensione.</span></p>
-    <svg class="rb rb--m" viewBox="0 0 400 212" aria-hidden="true"><path pathLength="1" style="--k:0;stroke:var(--coral)" d="M18 200A182 182 0 0 1 382 200"/><path pathLength="1" style="--k:1;stroke:var(--apricot)" d="M42 200A158 158 0 0 1 358 200"/><path pathLength="1" style="--k:2;stroke:var(--sage)" d="M66 200A134 134 0 0 1 334 200"/><path pathLength="1" style="--k:3;stroke:var(--azure)" d="M90 200A110 110 0 0 1 310 200"/><path pathLength="1" style="--k:4;stroke:var(--orchid)" d="M114 200A86 86 0 0 1 286 200"/></svg>
-  </div>
+      </div>
 </section>
 
 <section class="sec" id="aree">
@@ -453,8 +462,7 @@ footer .fr{margin:4px 0 22px;font-size:.95rem;letter-spacing:.04em}
 </section>
 
 <footer>
-  <svg class="rb rb--f" viewBox="0 0 400 212" aria-hidden="true"><path pathLength="1" style="--k:0;stroke:var(--coral)" d="M18 200A182 182 0 0 1 382 200"/><path pathLength="1" style="--k:1;stroke:var(--apricot)" d="M42 200A158 158 0 0 1 358 200"/><path pathLength="1" style="--k:2;stroke:var(--sage)" d="M66 200A134 134 0 0 1 334 200"/><path pathLength="1" style="--k:3;stroke:var(--azure)" d="M90 200A110 110 0 0 1 310 200"/><path pathLength="1" style="--k:4;stroke:var(--orchid)" d="M114 200A86 86 0 0 1 286 200"/></svg>
-  <svg class="mark" viewBox="0 0 140 100" role="img" aria-label="Logo AR"><path class="m1" pathLength="1" d="M10 90L38 14L66 90"/><circle class="md" cx="38" cy="64" r="7.5"/><path class="m2" pathLength="1" d="M84 90V12H98C120 12 120 52 98 52H84"/><path class="m3" pathLength="1" d="M98 52C106 66 108 84 122 88C130 90 134 82 134 70"/></svg>
+    <svg class="mark" viewBox="0 0 140 100" role="img" aria-label="Logo AR"><path class="m1" pathLength="1" d="M10 90L38 14L66 90"/><circle class="md" cx="38" cy="64" r="7.5"/><path class="m2" pathLength="1" d="M84 90V12H98C120 12 120 52 98 52H84"/><path class="m3" pathLength="1" d="M98 52C106 66 108 84 122 88C130 90 134 82 134 70"/></svg>
   <p class="fn">Assunta Ragosa</p>
   <p class="fr">Psicologa · Psicoterapeuta · Neuropsicologia</p>
   <p>© Assunta Ragosa <span class="ph">[albo e numero di iscrizione]</span></p>
