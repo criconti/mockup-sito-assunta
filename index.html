@@ -718,7 +718,7 @@ footer .fr{margin:4px 0 22px;font-size:.95rem;letter-spacing:.04em}
   function start(){
     if(!ctx)setup();
     ctx.resume();on=true;
-    master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(.55,ctx.currentTime+3);
+    master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(.3,ctx.currentTime+3);
     chords();timers.push(setTimeout(bells,1800));
   }
   function stop(){
@@ -740,7 +740,7 @@ footer .fr{margin:4px 0 22px;font-size:.95rem;letter-spacing:.04em}
     function mk(){
       yt=new YT.Player('ytp',{width:200,height:200,videoId:VID,playerVars:{controls:0,playsinline:1,loop:1,playlist:VID,rel:0,modestbranding:1},events:{
         onReady:function(e){e.target.setVolume(0);e.target.playVideo()},
-        onStateChange:function(e){if(e.data===1){clearTimeout(ytTimer);if(on)ytFade(65)}else if(e.data===0)e.target.playVideo()},
+        onStateChange:function(e){if(e.data===1){clearTimeout(ytTimer);if(on)ytFade(28)}else if(e.data===0)e.target.playVideo()},
         onError:fallback}})}
     if(window.YT&&YT.Player)mk();
     else{window.onYouTubeIframeAPIReady=mk;var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=fallback;document.head.appendChild(s)}
